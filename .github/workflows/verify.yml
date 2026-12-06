@@ -1,0 +1,16 @@
+name: Verify detection content
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Verify both downloads
+        working-directory: splunk
+        run: sha256sum -c SHA256SUMS
+      - name: Check hunt parity and ML runtime
+        run: python3 -m unittest discover -s tests -v
